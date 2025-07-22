@@ -71,5 +71,16 @@
       audio.play();
       key.classList.add("playing");
     });
+
+    function removeTransition(event) {
+      if (event.propertyName !== "transform") return; // skip if not transform
+      this.classList.remove("playing");
+      console.log(event.propertyName); // debug console the property name
+    }
+
+    const keys = document.querySelectorAll(".key");
+    keys.forEach((key) => {
+      key.addEventListener("transitionend", removeTransition);
+    });
   </script>
 </html>
